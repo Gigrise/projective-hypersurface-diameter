@@ -10,13 +10,13 @@ What if we know that just **one** section has small diameter? [Korshunov’s fir
 
 ## Result
 
-Fix a hyperplane $H$ in complex projective space $\mathbb{CP}^n$, with $n\geq 3$. For every sufficiently large degree $d$ and every smooth hypersurface $Y$ of degree $d$ in $H$, there is a smooth degree-$d$ hypersurface $X$ meeting $H$ transversely in $Y$ and a point $p\in X$ such that
+Fix a hyperplane $H$ in complex projective space $\mathbb{CP}^n$, with $n\geq 3$. For every sufficiently large degree $d$ and every smooth hypersurface $Y$ of degree $d$ in $H$, there is a smooth hypersurface $X$ of degree $d$ meeting $H$ transversely in $Y$ and a point $p\in X$ such that
 
 $$
-\operatorname{dist}_X(p,Y)\geq c_n\sqrt{\log d}.
+\mathrm{dist}_X(p,Y)\geq c_n\sqrt{\log d}.
 $$
 
-Here $c_n>0$ depends only on the dimension. Taking $Y$ to be a Fermat hypersurface gives $\operatorname{diam}(Y)\leq 2n+4$ while the diameter of $X$ grows without bound.
+Here $c_n>0$ depends only on the dimension. Taking $Y$ to be a Fermat hypersurface gives $\mathrm{diam}(Y)\leq 2n+4$ while the diameter of $X$ grows without bound.
 
 ## What Lean verifies
 
