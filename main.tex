@@ -1,0 +1,889 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Large intrinsic diameter of projective hypersurfaces with a prescribed hyperplane section},pdfauthor={Maxim Cucimacra}}
+\setlength{\textwidth}{6.05in}
+\setlength{\oddsidemargin}{0.225in}
+\setlength{\evensidemargin}{0.225in}
+\setlength{\textheight}{8.85in}
+\setlength{\topmargin}{-0.18in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{20pt}
+\setlength{\footskip}{30pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\FS}{\mathrm{FS}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+
+\title[Intrinsic diameter of projective hypersurfaces]{Large intrinsic diameter of projective hypersurfaces\\ with a prescribed hyperplane section}
+\author{Maxim Cucimacra}
+\email{\href{mailto:maxim.cucimacra@gmail.com}{maxim.cucimacra@gmail.com}}
+\date{}
+\subjclass[2020]{Primary 53C22, 32Q15. Secondary 14J70, 32E30}
+\keywords{Intrinsic diameter, projective hypersurface, Fubini--Study metric, hyperplane section, holomorphic labyrinth}
+
+\begin{abstract}
+Fix a hyperplane $H$ in complex projective $n$-space, $n\ge 3$.
+For every sufficiently large degree $d$ and every smooth hypersurface
+$Y\subset H$ of degree $d$, we construct a smooth hypersurface $X$ of
+degree $d$ with $X\cap H=Y$ and a point at intrinsic distance at least
+$c_n\sqrt{\log d}$ from $Y$. The metric on $X$ is induced by the
+Fubini--Study metric. Taking $Y$ to be a Fermat hypersurface gives
+sections of uniformly bounded intrinsic diameter. The construction uses
+a finite family of tangent balls and an explicit polynomial whose degree
+controls the distance estimate. An accompanying Lean proof establishes
+the qualitative counterexample in projective three-space with a singular
+plane section.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $X$ be a smooth hypersurface in $\CP^n$, where $n\ge3$. Suppose
+we know the intrinsic diameters of all its hyperplane sections. Can
+we say anything about the intrinsic diameter of $X$?
+
+Pick two points of $X$ and pass a hyperplane $H$ through them.
+Any path in $X\cap H$ is also a path in $X$. Hence
+\[
+                    \diam X\le\sup_H\diam(X\cap H).
+\]
+There is a choice hidden in this argument. We chose the hyperplane
+\emph{after} we had chosen the two points. What can we say if the
+hyperplane is given to us in advance?
+
+To state the question of Korshunov \cite[Question~1]{Kor} in a
+uniform form, put
+\[
+                         a(X)=\inf_H\diam(X\cap H).
+\]
+For fixed $n$ and $A$, is there a finite $B=B(n,A)$ such that
+$a(X)\le A$ implies $\diam X\le B$? The degree of $X$ is allowed to
+vary. We shall see that the answer is no. In fact, at each sufficiently
+large degree we may prescribe any smooth section and still arrange for
+a point of $X$ to be very far from it.
+
+\subsection*{Distances}
+A point $[z]$ of $\CP^n$ is the complex line spanned by a nonzero
+vector $z\in\C^{n+1}$. We normalize the Fubini--Study metric so that
+the distance between two such lines is their angle
+\[
+ d_{\FS}([z],[w])=\arccos\frac{|\ip{z}{w}|}{\norm{z}\norm{w}},
+ \qquad \ip{z}{w}=\sum_i\overline{z_i}w_i .
+\]
+In particular, no two points of the ambient space are more than
+$\pi/2$ apart. In what sense, then, can two points of $X$ be very
+far apart?
+
+For a subset $E\subset\CP^n$ and $x,y\in E$, let $d_E(x,y)$ be the
+infimum of the lengths of continuous paths from $x$ to $y$ which stay
+in $E$. The length of a path is the supremum, over finite partitions
+of its parameter interval, of the sums of successive $d_{\FS}$-distances.
+This definition makes sense even for a singular section. We use
+$\diam E$ for the diameter with respect to $d_E$. Thus, if
+$x,y\in Y\subset X$, we have
+\[
+                   d_{\FS}(x,y)\le d_X(x,y)\le d_Y(x,y).
+\]
+To bound $\diam Y$ from above we need only exhibit suitable paths in
+$Y$. To bound $d_X(p,q)$ from below we have to say something about
+\emph{every} path in $X$ from $p$ to $q$. Write
+$\dist_X(p,Y)=\inf_{q\in Y}d_X(p,q)$.
+
+Recall that a hypersurface of degree $d$ is given by one homogeneous
+polynomial of degree $d$. Smoothness means that its gradient is nonzero
+at every nonzero solution. Two smooth hypersurfaces meet transversely
+if their gradients are linearly independent at each such common solution.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$ there are constants $c_n>0$ and $d_n$ with the
+following property. Let $d\ge d_n$, let $H\subset\CP^n$ be a
+hyperplane and let $Y\subset H$ be any smooth hypersurface of degree
+$d$. There are a smooth hypersurface $X\subset\CP^n$ of degree $d$
+and a point $p\in X$ such that
+\[
+ X\cap H=Y,\qquad \dist_X(p,Y)\ge c_n\sqrt{\log d}.
+\]
+The intersection is transverse.
+\end{theorem}
+
+One point remains. Conceivably every smooth $Y$ of large degree
+might itself have large diameter. In Section~\ref{sec:fermat} we rule
+this out by writing down paths on the Fermat hypersurfaces.
+
+\begin{corollary}\label{cor:fermat}
+For each $n\ge3$ and every $d\ge d_n$ there is a smooth degree-$d$
+hypersurface $X\subset\CP^n$ with
+\[
+ \diam X\ge c_n\sqrt{\log d},\qquad \diam(X\cap H)\le 2n+4
+\]
+for some transverse hyperplane $H$.
+\end{corollary}
+
+Thus the same negative answer holds if the infimum is taken only over
+transverse hyperplanes. The question about the \emph{average} diameter
+of the sections is a separate matter.
+
+\subsection*{Background}
+Bogomolov \cite{Bog} constructed smooth curves in $\CP^2$ of arbitrarily
+large intrinsic diameter. A'Campo \cite{AC} went on to show that compact
+metric trees embed in smooth plane curves with arbitrarily small
+additive distortion. One might try to obtain a surface by taking a
+projective cone over such a curve. This has a curious effect. However
+large the curve, any two points on the cone can be joined via its
+vertex by two arcs of total length at most $\pi$. The extra dimension
+has supplied a shortcut.
+
+Gromov \cite[p.~176, $(\mathrm b_3)$]{Gro} raised the possibility of a
+universal diameter bound for hypersurfaces in $\CP^n$ for $n\ge3$.
+Forn{\ae}ss and Sibony \cite[p.~539, Question~3.12]{FS} record the
+corresponding question for smooth hypersurfaces. Theorem~\ref{thm:main}
+gives unboundedness in each of these dimensions. For upper bounds
+depending on the degree, see Gromov \cite[pp.~175--176]{Gro} and the
+linear bound of Chambers and Marx-Kuo \cite[Theorem~5]{CMK}. Ancona
+and Gayet \cite{AG} treat the more general setting of divisors.
+
+\subsection*{The idea of the proof}
+Put $H$ at infinity. The highest degree terms of an affine equation
+determine the section there. Multiplying them by a small nonzero
+constant leaves this section unchanged and makes their contribution
+on the unit ball as small as we please. We can thus use the lower
+degree terms to force every path out of the ball to make many detours.
+
+The obstacles in the path come from Globevnik's construction of
+complete complex hypersurfaces \cite{Glo} and the tangent balls of
+Alarc\'on, Globevnik and L\'opez~\cite[\S2]{AGL}. The key to controlling
+the degree is to use a single exponent for all the balls in a given layer.
+
+
+\section{From a Euclidean ball to projective space}\label{sec:affine}
+
+We first prove Theorem~\ref{thm:main} assuming a result about polynomials
+in a Euclidean ball. We prove that result in Section~\ref{sec:polynomial}.
+Section~\ref{sec:fermat} gives the short paths needed for the corollary
+and Section~\ref{sec:lean} treats a singular section and the Lean proof.
+
+Choose orthonormal coordinates $[W:Z_1:\cdots:Z_n]$ in which
+$H=\{W=0\}$. This preserves the metric. Put $Z=(Z_1,\ldots,Z_n)$.
+A point outside $H$ has a unique representative of the form $(1,u)$,
+where $u=Z/W$. We shall identify this part of $\CP^n$ with $\C^n$.
+
+The terminology \emph{hyperplane at infinity} can be misleading here.
+For example, if $\norm v=1$, the path
+\[
+       t\longmapsto[\cos t:(\sin t)v],\qquad 0\le t\le\pi/2,
+\]
+has affine coordinate $(\tan t)v$ for $t<\pi/2$. This coordinate tends
+to infinity in norm, yet the path arrives at $[0:v]$ after travelling
+a distance of only $\pi/2$. Indeed the distance between its values at
+$s$ and $t$ is $|s-t|$. Our task is to arrange that going even as far
+as the \emph{unit sphere} costs a great deal of length if we have to
+stay on $X$.
+
+Write $\overline B_r=\{u\in\C^n:\norm u\le r\}$. Here is the precise
+Euclidean assertion we need. The constants have no particular significance.
+What matters is that the forced length grows like $\sqrt J$ while the
+logarithm of the degree grows at most linearly in $J$.
+
+\begin{proposition}\label{prop:polynomial}
+Put $K=65^{2n}$. For every sufficiently large multiple $J$ of $K$ there is a polynomial
+$P$ on $\C^n$ satisfying
+\[
+ \deg P\le D_J:=1024J^2\cdot256^J,\qquad
+ \sup_{\overline B_{1/4}}|P|<1/4.
+\]
+If a continuous path in $\overline B_1$ joins $\overline B_{1/4}$
+to the unit sphere and satisfies $|P|\le1$ throughout, then its
+Euclidean length is at least $\sqrt J/(32K)$.
+\end{proposition}
+
+Why impose a condition on the whole set $\{|P|\le1\}$ when we only
+want a single hypersurface? The advantage is that we may now perturb
+$P$ a little. The resulting level set need only stay inside this set
+while it crosses the ball.
+
+\subsection*{Comparing lengths}
+We record the metric calculation once, as we shall need it in both
+directions. Put $D=d_{\FS}([1:u],[1:v])$. Substituting
+$\ip{(1,u)}{(1,v)}=1+\ip uv$ in the distance formula gives
+\begin{equation}\label{eq:identity}
+ \sin^2 D=
+ \frac{\norm{u-v}^2+\norm u^2\norm v^2-|\ip uv|^2}
+ {(1+\norm u^2)(1+\norm v^2)} .
+\end{equation}
+By Cauchy--Schwarz the numerator is at least $\norm{u-v}^2$. If both
+points belong to $\overline B_1$ the denominator is at most four.
+Since $\sin D\le D$ it follows that
+\begin{equation}\label{eq:comparison}
+                \tfrac12\norm{u-v}\le D
+                \qquad(u,v\in\overline B_1).
+\end{equation}
+Apply this to each pair of successive points of a partition and then
+take the supremum. We see that the Fubini--Study length of any path
+inside the unit ball is at least half its Euclidean length. In particular
+we have made no differentiability assumption on the path.
+
+In the other direction the Fubini--Study length is at most the Euclidean
+length throughout the chart. To see this, replace $v$ in \eqref{eq:identity}
+by $u+tw$, divide by $t^2$ and let $t\to0$. The squared speed in
+direction $w$ is
+\[
+       \frac{(1+\norm u^2)\norm w^2-|\ip u w|^2}{(1+\norm u^2)^2}
+       \le \norm w^2 .
+\]
+Integrating along a straight segment gives $D\le\norm{u-v}$. Applying
+this to chords gives the assertion for arbitrary continuous paths.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Proposition~\ref{prop:polynomial}]
+Let $G(Z)$ be a homogeneous equation of degree $d$ for $Y$ in $H$,
+with nonvanishing gradient at every nonzero solution. For sufficiently
+large $d$, choose the largest positive multiple $J$ of $K$ with
+$D_J+2\le d$ and take $P$ as in Proposition~\ref{prop:polynomial}.
+
+\smallskip
+\noindent\emph{Choosing a level.}
+By compactness we may choose $\epsilon\ne0$ so small that
+$|\epsilon G|\le1/8$ on $\overline B_1$. Put
+\[
+                         Q=P+\epsilon G .
+\]
+We want a level $Q=c$ which passes through the open ball of radius
+$1/4$ and is smooth everywhere. A value $c$ is regular if at every
+point of this level at least one complex partial derivative of $Q$ is
+nonzero. The implicit function theorem then gives precisely the
+smoothness we want.
+
+Such a level exists. Choose $v$ with $G(v)\ne0$. The one-variable
+polynomial $t\mapsto Q(tv)$ has degree $d$, since $P$ has smaller
+degree. Its derivative has only finitely many zeros, so it maps a
+neighborhood of some arbitrarily small $t$ onto an open set. Thus the
+image under $Q$ of the small ball contains a nonempty open set. By
+Sard's theorem the critical values of $Q:\R^{2n}\to\R^2$ have measure
+zero. Here a nonzero complex linear differential to $\C$ is automatically
+surjective. We can therefore choose $a$ with $\norm a<1/4$ such that
+$c=Q(a)$ is regular.
+
+Now $|c|<1/4+1/8=3/8$. Consequently
+\begin{equation}\label{eq:fiber}
+ u\in\overline B_1,\quad Q(u)=c
+       \quad\Longrightarrow\quad |P(u)|\le |c|+|\epsilon G(u)|<1/2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Checking the points at infinity.}
+Substitute $u=Z/W$ in $Q(u)=c$ and multiply by $W^d$. We obtain
+\begin{equation}\label{eq:hom}
+          F(W,Z)=W^d\big(P(Z/W)-c\big)+\epsilon G(Z)=0 .
+\end{equation}
+A monomial of degree $k$ in $P$ acquires the factor $W^{d-k}$.
+Thus the first summand is a polynomial divisible by $W^2$.
+Putting $W=0$ leaves exactly the prescribed equation of $Y$.
+Moreover the $Z$-gradient there is $\epsilon\nabla G$, which does
+not vanish at any nonzero solution of $G(Z)=0$. Hence the differentials of $F$
+and $W$ are independent there. This proves smoothness at infinity and
+transversality to $H$. Smoothness in the affine chart follows from the
+choice of $c$.
+
+\smallskip
+\noindent\emph{Estimating all paths at once.}
+Set $p=[1:a]$. Consider an arbitrary continuous path in $X=\{F=0\}$
+from $p$ to a point of $Y$. We wish to stop the path the first time
+its affine coordinate has norm one. To make sense of this without
+assuming the entire path lies in the chart, consider the continuous
+function on projective space
+\[
+ [W:Z]\longmapsto \frac{\norm Z-|W|}{\sqrt{|W|^2+\norm Z^2}} .
+\]
+It is independent of the representative, negative at $p$ and positive
+on $H$. Up to and including its first zero, $W$ cannot vanish. On this
+initial segment we have a path in $\overline B_1$ from $a$ to the unit
+sphere. By \eqref{eq:fiber} it stays where $|P|<1$. Proposition~\ref{prop:polynomial}
+and \eqref{eq:comparison} give a lower bound for its length independent
+of both the path and its endpoint. Thus
+\[
+                        \dist_X(p,Y)\ge\frac{\sqrt J}{64K}.
+\]
+
+Finally, our choice of the \emph{largest} admissible $J$ ensures
+$d<D_{J+K}+2$. Since $J+K\le2J$, we have
+$\log d\le\log 2048+2\log(2J)+2J\log256\le CJ$ for an absolute
+constant $C$. This proves the theorem with $c_n=1/(64K\sqrt C)$.
+\end{proof}
+
+
+\begin{remark}\label{rem:sard}
+There is an elementary alternative to Sard's theorem if we allow
+ourselves to change $Q$ by a small linear term. We include the argument
+since it explains how little is required of the regular level.
+
+Consider the equation $Q(u)-b\cdot u=c$, where
+$b\cdot u=\sum_i b_i u_i$. If this level is singular at $u$, then
+\[
+    b=\partial Q(u),\qquad c=Q(u)-\partial Q(u)\cdot u ,
+\]
+where $\partial Q$ is the row of complex partial derivatives. Thus
+all the bad pairs $(b,c)$ are given by $n+1$ polynomials in $n$
+variables. For example, when $Q(u)=u^2$ in one variable the bad
+pairs are $(2u,-u^2)$, and so they satisfy $b^2+4c=0$.
+
+In general there is likewise a nonzero polynomial $R$ with $R(b,c)=0$
+for every bad pair. Indeed, form all monomials of degree at most $k$
+in the $n+1$ entries of the pair. There are $\binom{k+n+1}{n+1}$ of
+them. After substitution they are polynomials in $u$ of degree at
+most $dk$, a space of dimension $\binom{dk+n}{n}$. With $d$ fixed,
+the former count eventually exceeds the latter. A linear dependence
+gives the required $R$.
+
+View $R$ as a polynomial in $c$ and choose $\norm b<1/8$ where one
+of its nonzero coefficients does not vanish. This is possible since
+a nonzero polynomial cannot vanish on an open ball. Now only finitely
+many values of $c$ have to be avoided. The polynomial $Q-b\cdot u$
+still has degree $d$ and takes infinitely many values in the small
+ball. Choose one outside this finite set. The perturbation of $P$
+on the unit ball now has modulus at most $1/4$, so the bound $1/2$
+in \eqref{eq:fiber} becomes $3/4$, which is just as good. The linear
+term disappears at infinity.
+\end{remark}
+
+
+\section{Forcing long paths in a ball}\label{sec:polynomial}
+
+We work in $\C^n$ with its Euclidean metric. We shall place finitely
+many obstacles between the spheres of radii $1/2$ and $9/16$ so that
+every short path across this thin shell meets one of them. We will
+then construct a polynomial which is large on the obstacles and small
+near the origin.
+
+\subsection*{Why tangent balls?}
+Regard $\C^n$ as $\R^{2n}$ with real scalar product
+$(v,u)=\operatorname{Re}\ip vu$. For a unit vector $\nu$, a radius $t\ge1/2$
+and a small $h>0$, put
+\[
+ T(t,\nu)=\{t\nu+w:(\nu,w)=0,\ \norm w\le4h\}.
+\]
+This is a closed ball of real dimension $2n-1$ lying in the tangent
+hyperplane to the sphere of radius $t$ at $t\nu$. By Pythagoras,
+the radial thickness of this ball is
+\begin{equation}\label{eq:thickness}
+ \sqrt{t^2+16h^2}-t
+       =\frac{16h^2}{\sqrt{t^2+16h^2}+t}\le16h^2 .
+\end{equation}
+
+The two powers of $h$ in this calculation explain the construction.
+A ball which extends a distance $4h$ in every tangential direction
+occupies at most $16h^2$ in the radial direction. A shell of fixed
+thickness can therefore accommodate on the order of $1/h^2$ successive
+layers of balls. A detour of length $h$ in each layer would give a
+total length of order $1/h$.
+
+There is an obvious difficulty. A path might find a gap between the
+balls. We deal with this by grouping a fixed number $K$ of layers into
+a block. Only one detour per block will be required. The important
+point is that $K$ will be independent of $h$.
+
+\subsection*{Choosing the directions}
+Let $K=65^{2n}$, write $J=mK$ and set $h=1/(32\sqrt J)$.
+Choose unit vectors successively, keeping any two at distance at least
+$h$, until no further vector can be added. Distances here are Euclidean
+chord lengths. The procedure stops since the disjoint open balls of
+radius $h/2$ about the chosen vectors lie in $\overline B_{1+h/2}$.
+Comparing volumes gives $|V|\le(1+2/h)^{2n}$ for the resulting set $V$.
+By construction each unit vector lies within $h$ of a point of $V$.
+
+We may color $V$ with $K$ colors so that two distinct vectors of the
+same color have distance at least $32h$. To see this, fix $\nu\in V$.
+The $h/2$-balls about vectors within $32h$ of $\nu$ lie in the ball of
+radius $32h+h/2$ about $\nu$. Their number, counting $\nu$ itself,
+is therefore at most
+\[
+                 \left(\frac{32h+h/2}{h/2}\right)^{2n}=K.
+\]
+Color the vectors in any order. At each step at most $K-1$ colors are
+forbidden. The reason for separating directions of the same color
+will become apparent when we construct the polynomial.
+
+Define
+\[
+ s_j=\tfrac12+64jh^2\quad(0\le j\le J),\qquad
+ t_j=s_{j-1}+32h^2\quad(1\le j\le J).
+\]
+In particular $s_J=9/16$. In each successive block of $K$ layers
+use the colors in order. Denote by $V_j$ the directions of the color
+used in layer $j$. For each $\nu\in V_j$ put $T_{j,\nu}=T(t_j,\nu)$.
+This ball lies strictly between the spheres of radii $s_{j-1}$ and
+$s_j$. Indeed, for $u\in T_{j,\nu}$, \eqref{eq:thickness} gives
+\begin{equation}\label{eq:radii}
+ t_j\le\norm{u}\le\sqrt{t_j^2+16h^2}\le t_j+16h^2<s_j .
+\end{equation}
+
+Before proving the next lemma, observe that our choice of $h$ gives
+\[
+       64Jh^2=\frac1{16},\qquad mh=\frac{\sqrt J}{32K}.
+\]
+The first quantity is the width available to us and the second is
+the length we intend to force.
+
+
+\begin{lemma}\label{lem:block}
+Every continuous path from $\overline B_{1/4}$ to the unit sphere
+avoiding all the $T_{j,\nu}$ has length at least $mh$.
+\end{lemma}
+
+\begin{proof}
+Mark the first times at which the path meets the spheres of radii
+$s_0,s_K,\ldots,s_{mK}$. These times are strictly increasing. Consider
+the portion of the path between two successive marks and denote its
+final point by $q$. Put $r=\norm q$.
+
+Which of the tangent balls should we look at? We decide this only
+\emph{after} we know $q$. Choose $\nu\in V$ with
+$\norm{\nu-q/r}\le h$. This direction has some color, and in the
+block under consideration there is a layer $j$ of precisely this
+color. Write $t=t_j$.
+
+At the beginning of the block the projection of the path onto the
+$\nu$-axis is less than $t$. At the end it is greater than $t$. Indeed,
+using the formula for the squared distance between two unit vectors,
+\[
+ (\nu,q)=r\big(1-\tfrac12\norm{\nu-q/r}^2\big)
+           \ge r(1-h^2/2)>t ,
+\]
+where the last inequality follows from $r-t\ge32h^2$ and $r<1$.
+Thus there is an intervening point $b$ with $(\nu,b)=t$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\definecolor{route}{RGB}{0,86,99}
+\definecolor{disc}{RGB}{154,66,34}
+\begin{scope}[scale=.90]
+\fill[black!6] (0,0)--(-34:4.39) arc(-34:34:4.39)--cycle;
+\fill[white] (0,0)--(-34:4) arc(-34:34:4)--cycle;
+\draw[black!55] (-34:4) arc(-34:34:4);
+\draw[black!60,dashed] (-34:4.39) arc(-34:34:4.39);
+\draw[->] (-.15,0)--(5.15,0) node[right]{$\nu$};
+\draw[disc,line width=1.6pt] (4,-1.8)--(4,1.8);
+\draw[route,thick] (0,0)--(4,1.8) node[midway,sloped,above]{$\sqrt{t^2+16h^2}$};
+\draw (3.78,0)--(3.78,.22)--(4,.22);
+\fill (0,0) circle(1.7pt) node[below]{$0$};
+\fill (4,1.8) circle(1.7pt);
+\node[below] at (1.95,0){$t$};
+\node[right,disc] at (4.39,1.1){$4h$};
+\fill (4,0) circle(1.7pt);
+\end{scope}
+\begin{scope}[xshift=6.7cm,yshift=-.45cm,xscale=.94,yscale=.95]
+\draw[->] (-.4,0)--(7.1,0) node[right]{$\nu$};
+\draw[black!60,dashed] (3,-1.62)--(3,2.77);
+\draw[disc,line width=1.6pt] (3,-1.17)--(3,1.17);
+\draw[<->] (2.65,.04)--(2.65,1.17) node[midway,left]{$4h$};
+\draw[route,very thick] (0,.23) .. controls (1.64,.35) and (1.5,2.12) .. (3,2.12)
+ .. controls (4.5,2.12) and (5.5,1.66) .. (6.14,.28);
+\fill (3,2.12) circle(1.7pt) node[above left]{$b$};
+\fill (0,.23) circle(1.7pt);
+\fill (6.14,.28) circle(1.7pt) node[right]{$q$};
+\fill (3,0) circle(1.7pt) node[below right]{$t\nu$};
+\fill (6.15,0) circle(1.7pt) node[below]{$r\nu$};
+\draw[densely dotted] (6.14,.28)--(6.15,0);
+\draw[black,thick,dashed] (3,2.12)--(6.14,.28)
+ node[midway,sloped,below]{$>3h$};
+\draw (3,.18)--(3.18,.18)--(3.18,0);
+\end{scope}
+\end{tikzpicture}
+\caption{A tangent ball in a two-dimensional slice (left) and the
+detour in one block (right, schematic). The path crosses the tangent
+hyperplane outside the ball. Only the dashed chord from $b$ to $q$
+is needed to estimate its length.}\label{fig:detour}
+\end{figure}
+
+Since the path avoids $T_{j,\nu}$, we have $\norm{b-t\nu}>4h$.
+Now $t\nu$ is the closest point of the entire $\nu$-axis to $b$.
+In particular $\norm{b-r\nu}>4h$. On the other hand
+$\norm{q-r\nu}\le rh\le h$. Thus
+\[
+             \norm{b-q}\ge\norm{b-r\nu}-\norm{q-r\nu}>3h .
+\]
+See Figure~\ref{fig:detour}. We have found, in each block, a chord
+of length greater than $h$. The chords occur in order and hence can
+all be included in a single partition. Notice that the path was
+free to double back as often as it pleased.
+\end{proof}
+
+\subsection*{Separating the tangent balls}
+We now need a polynomial which is small on the inner ball but large on
+all the tangent balls. Let us first try to deal with just one of them.
+For $\nu\in V_j$ set
+\[
+           g_{j,\nu}(u)=\frac{1+\ip{\nu}{u}}{1+t_j}.
+\]
+This is a polynomial in $u$, since the conjugation in the Hermitian
+product falls on $\nu$. On $T_{j,\nu}$ its real part is one, so
+$|g_{j,\nu}|\ge1$. On any closed ball centered at the origin of radius
+less than $t_j$ its modulus is strictly less than one. Taking a high
+power therefore makes it as small as we please on the latter ball
+without losing the lower bound on $T_{j,\nu}$.
+
+To repeat this argument on all the balls at once we need to know
+how small $g_{j,\nu}$ is on its neighbors in the same layer and how
+large it can become on a ball in a later layer.
+
+\begin{lemma}\label{lem:g}
+One has $|g_{j,\nu}|\le\exp(-16h^2)$ on $\overline B_{s_{j-1}}$
+and on each other ball in layer $j$. On a ball of layer $\ell>j$,
+\[
+ |g_{j,\nu}|\le\exp\bigl((64(\ell-j)+16)h^2\bigr).
+\]
+\end{lemma}
+\begin{proof}
+On the earlier radial region,
+\[
+ |g_{j,\nu}|\le\frac{1+s_{j-1}}{1+t_j}
+ =1-\frac{32h^2}{1+t_j}\le 1-16h^2 .
+\]
+For $u=t_j\mu+w\in T_{j,\mu}$ with $\mu\ne\nu$, put
+$a=\norm{\nu-\mu}\ge32h$. Here we use the coloring. Since
+$\operatorname{Re}\ip{\mu}{w}=0$, we may replace $\nu$ by $\nu-\mu$
+in the term $\operatorname{Re}\ip{\nu}{w}$. Thus
+\[
+ \operatorname{Re}\ip{\nu}{u}
+ \le t_j-t_ja^2/2+4ha\le t_j-a^2/8\le t_j-128h^2 .
+\]
+In the second inequality we used $t_j\ge1/2$ and $4h\le a/8$.
+To control the modulus we must still account for the imaginary part.
+Using $|\ip{\nu}{u}|^2\le\norm u^2\le t_j^2+16h^2$, we obtain
+\[
+ |g_{j,\nu}(u)|^2
+ \le 1-\frac{240h^2}{(1+t_j)^2}\le 1-60h^2 .
+\]
+This implies the asserted bound. Finally, on a ball of layer $\ell>j$,
+\eqref{eq:radii} gives
+\[
+ |g_{j,\nu}(u)|\le \frac{1+t_\ell+16h^2}{1+t_j}
+ \le 1+(64(\ell-j)+16)h^2 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:polynomial}]
+The difficulty with adding up powers of the $g_{j,\nu}$ is that the
+terms can cancel. We choose the exponents so that on each tangent
+ball one term is larger in modulus than the sum of the moduli of all
+the other terms, with room to spare.
+
+Suppose we multiply the $k_j$-th power by $e^{A_j}$. On an earlier
+layer the resulting term has modulus at most $e^{A_j-16h^2k_j}$,
+whereas on its own ball it has modulus at least $e^{A_j}$. This
+suggests taking $h^2k_j=A_j$. We shall let the $A_j$ grow geometrically
+so that each new layer can dominate the preceding ones.
+
+Set $A_j=J\cdot256^j$ and $k_j=A_j/h^2=1024J^2\cdot256^j$. Define
+\begin{equation}\label{eq:poly}
+       P(u)=\sum_{j=1}^J e^{A_j}\sum_{\nu\in V_j}g_{j,\nu}(u)^{k_j}.
+\end{equation}
+The integer $k_j$ depends only on the layer. The degree is at most
+$k_J=D_J$. The number of terms is $N=m|V|$, so
+\[
+            N\le J(1+64\sqrt J)^{2n}\le e^J
+\]
+for sufficiently large $J$ at fixed $n$. On $\overline B_{1/4}$ every
+term has modulus at most $e^{A_j-16h^2k_j}=e^{-15A_j}$, by
+Lemma~\ref{lem:g}. Thus $|P|\le Ne^{-15A_1}<1/4$ there.
+
+Now fix $u\in T_{\ell,\mu}$. The term indexed by $(\ell,\mu)$ has
+modulus at least $e^{A_\ell}$. The estimate we just used on the inner
+ball applies equally well to the terms from later layers and to all
+other terms in layer $\ell$. Each has modulus at most one.
+
+It remains to deal with the earlier layers. Write $r=\ell-j$
+for the number of layers separating $j$ from $\ell$, where $j<\ell$.
+By Lemma~\ref{lem:g} a term from layer $j$ has modulus at most
+\[
+ \exp\big(A_j+(64r+16)h^2 k_j\big)
+       =\exp\big((64r+17)A_j\big)\le\exp(A_\ell/2).
+\]
+Indeed $(64r+17)A_j/A_\ell=(64r+17)/256^r$ is at most $81/256$
+when $r=1$ and decreases thereafter. Consequently
+\[
+             |P(u)|\ge e^{A_\ell}-Ne^{A_\ell/2}>1,
+\]
+since $N\le e^J$ and $A_\ell\ge256J$. A path on which $|P|\le1$
+therefore misses every tangent ball. Lemma~\ref{lem:block} gives
+the required length $mh=\sqrt J/(32K)$.
+\end{proof}
+
+\begin{remark}
+If only a prescribed length $L$ is needed, \cite[Lemma~2.1]{AF}
+provides a compact set $\Gamma$ in $1/3<\norm u<2/3$ such that
+$\overline B_{1/3}\cup\Gamma$ is polynomially convex and every
+piecewise smooth path avoiding $\Gamma$ from $\overline B_{1/3}$ to
+the unit sphere has length at least $L$. The Oka--Weil theorem gives
+a polynomial within $1/4$ of $0$ on the ball and of $3$ on $\Gamma$,
+by approximation of a locally constant function on disjoint
+neighborhoods. A continuous path on which the polynomial has modulus
+at most $1$ stays a positive distance from $\Gamma$, by compactness.
+A sufficiently fine inscribed polygonal path still misses $\Gamma$,
+so its chord sum is at least $L$. The explicit formula
+\eqref{eq:poly} supplies the degree bound needed here.
+\end{remark}
+
+
+\section{A smooth section of bounded diameter}\label{sec:fermat}
+
+To deduce Corollary~\ref{cor:fermat} from Theorem~\ref{thm:main},
+we need smooth sections of bounded diameter in every large degree.
+Consider the Fermat hypersurfaces in $\CP^{n-1}$,
+\[
+             Y_d=\big\{[z_1:\cdots:z_n]:z_1^d+\cdots+z_n^d=0\big\}.
+\]
+They are smooth since the partial derivatives $d\,z_i^{d-1}$ have
+no common projective zero. Their equation has a useful feature.
+In the variables $z_i^d$ it is linear. So we can move
+the powers along straight segments, provided we understand what happens
+to lengths when we take roots.
+
+\begin{samepage}
+\begin{example}\label{ex:fermat}
+In the chart $z_1=1$ of the Fermat curve, let $\alpha^d=\beta^d=-1$.
+To join $[1:\alpha:0]$ to $[1:0:\beta]$ we can use
+\[
+       t\longmapsto[1:\alpha(1-t)^{1/d}:\beta t^{1/d}],
+       \qquad 0\le t\le1 .
+\]
+For $d>1$ the speed is unbounded near the endpoints. Nevertheless
+the length is at most two. Each moving coordinate simply traverses
+a straight segment of length one, and their lengths add up to an
+upper bound for the length of the path in the chart. As we saw in
+Section~\ref{sec:affine}, this also bounds its Fubini--Study length.
+\end{example}
+\end{samepage}
+
+We next allow both endpoints of a segment to be nonzero.
+\begin{lemma}\label{lem:root}
+Let $a,b$ lie in the closed complex unit disc, and let $d\ge1$ be an
+integer. The segment $(1-t)a+tb$, $0\le t\le1$, has a continuous
+$d$-th root starting at any prescribed root of $a$, of length at most
+$2$. If one endpoint is zero, the length is at most $1$.
+\end{lemma}
+\begin{proof}
+The assertion is clear for a constant segment. Along a segment
+avoiding zero, choose a continuous argument and divide it by $d$,
+choosing the initial argument to give the required root. If the
+segment passes through zero, do this on either side separately. The
+two roots fit together continuously since their moduli tend to zero.
+If an endpoint is zero the root traces a radial segment.
+
+In general parametrize the
+line containing the segment by arclength $s$, with $s=0$ at the
+point closest to the origin on the line. The modulus of the point
+$z(s)$ is at least $|s|$, and the segment projects to an interval
+in $[-1,1]$. Away from zero, differentiating $w(s)^d=z(s)$ gives
+\[
+         |w'(s)|=\frac{1}{d}|z(s)|^{1/d-1}
+               \le\frac{1}{d}|s|^{1/d-1}\qquad(s\ne0).
+\]
+The direction of the inequality is worth noting, since the exponent
+is nonpositive. The total length is therefore bounded by the improper
+integral
+\[
+ \frac1d\int_{-1}^1 |s|^{1/d-1}\,ds=2 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:fermat}
+For every $n\ge3$ and $d\ge1$ we have $\diam Y_d\le 2n+4$.
+\end{proposition}
+
+\begin{proof}
+Fix $o=[1:\zeta:0:\cdots:0]$ with $\zeta^d=-1$. We shall join any
+point of $Y_d$ to $o$ in two stages. To use Example~\ref{ex:fermat}
+for the second stage we need an intermediate point with just two
+nonzero coordinates, exactly one of them in the first two positions.
+
+Choose a coordinate $z_i$ of maximal modulus at our starting point,
+and rescale so that $z_i=1$. Now all coordinates have modulus at most
+one. Choose $j$ so that $\{i,j\}$ meets $\{1,2\}$ in exactly one
+index. For instance, take $j=3$ if $i\in\{1,2\}$ and $j=1$ otherwise.
+This is where we need $n\ge3$.
+
+Keep $z_i=1$. Move the remaining $d$-th powers by simultaneous linear
+interpolation to the values $-1$ at index $j$ and $0$ elsewhere.
+Their sum is $-1$ at both ends and hence throughout the interpolation.
+Taking roots as in Lemma~\ref{lem:root} gives a path in $Y_d$ starting
+at our chosen point and ending at a point $v$ supported on $\{i,j\}$.
+One moving coordinate contributes at most two to the length. Each of
+the remaining $n-2$ moves radially to zero and contributes at most one.
+The first stage therefore has length at most $2+(n-2)=n$.
+
+Rescale $v$ and $o$ so that the coordinate they have in common equals
+one in both. Up to relabelling the coordinates, these are exactly the
+two points of Example~\ref{ex:fermat}. The second stage costs at most
+two. We have joined every point to $o$ by a path of length at most
+$n+2$, which proves the assertion.
+\end{proof}
+
+Taking $Y=Y_d$ in Theorem~\ref{thm:main} proves Corollary~\ref{cor:fermat}.
+
+\section{The surface case and its formal verification}\label{sec:lean}
+
+Recall why taking a cone over a curve of large diameter failed.
+The vertex provided a short path between any two points of the cone.
+This is just what we want if we make the \emph{section} a cone.
+Since the original question allows singular sections, we obtain a
+particularly simple counterexample. It is this construction that we
+formalize in \texttt{anc/Diameter.lean}.
+
+\begin{proposition}\label{prop:fan}
+For every $B\ge0$ there is a smooth surface $X\subset\CP^3$ with
+a plane section $Y$ consisting of concurrent lines and a point $p\in X$
+such that
+\[
+ \dist_X(p,Y)\ge B+1,\qquad \diam Y\le\pi .
+\]
+\end{proposition}
+\begin{proof}
+Choose $J$ in Proposition~\ref{prop:polynomial} so large that
+$\sqrt J/(64K)\ge B+1$. Choose $d\ge D_J+2$. In the affine construction
+of Section~\ref{sec:affine} replace $G$ by
+$u_1^d+u_2^d+u_3^{d-1}$, scaling the perturbation as before. After
+choosing the regular value, the homogenization becomes
+\[
+ W^2 R(W,Z)+\epsilon(Z_1^d+Z_2^d+W Z_3^{d-1})=0
+\]
+for a homogeneous polynomial $R$ of degree $d-2$. The term $WZ_3^{d-1}$
+has a very specific purpose. It vanishes on the section, but its
+derivative in the $W$ direction need not vanish there. Indeed, at
+infinity the $Z_1,Z_2$ derivatives can vanish simultaneously only at
+$o=[0:0:0:1]$,
+where the $W$ derivative is $\epsilon\ne0$. Thus the surface is smooth
+even at the singular point of its section, just as the graph $w=xy$
+is smooth at the origin although its section by $w=0$ consists of
+two crossing lines. The argument using \eqref{eq:fiber} applies without
+change and gives the asserted distance estimate.
+
+The section $W=0$ consists of the lines $Z_1=\zeta Z_2$, $\zeta^d=-1$,
+through $o$. Within each line we can join any point to $o$ by an arc
+of length at most $\pi/2$. Indeed, take a unit representative $e$ of $o$
+and adjust the phase of a unit representative of the other point to
+write it as $\cos\theta\,e+\sin\theta\,v$ with $v$ unit and orthogonal
+to $e$, $0\le\theta\le\pi/2$. Varying the angle gives the required
+arc by the calculation at the start of Section~\ref{sec:affine}.
+Joining two such arcs through $o$ proves the bound.
+\end{proof}
+
+\subsection*{Scope of the Lean proof}
+The file defines the intrinsic metrics and smoothness condition in
+the namespace \texttt{OMA.S\_mo\_446395}. Its theorem
+\texttt{distant\_section} proves the distance estimate in
+Proposition~\ref{prop:fan} with the weaker section bound $3\pi$.
+The theorem \texttt{OMA.disproof} deduces the negation of the uniform
+estimate from the introduction. The source imports only Mathlib.
+Neither the degree estimate of Proposition~\ref{prop:polynomial} nor
+the theorems with smooth prescribed sections are formalized.
+
+The file represents projective points by nonzero vectors and computes
+length using the displayed projective distance on these representatives.
+This agrees with lengths of projective paths. Indeed, a path on a
+compact interval can be subdivided into finitely many pieces lying in
+coordinate charts. Normalizing one coordinate on each piece and
+rescaling successive lifts by constants joins them continuously.
+Multiplication by a path in $\C^\times$ then gives any prescribed lifts
+of the two endpoints without changing the length. The same argument
+applies inside a section, including at a singular point.
+
+The formal construction uses tangent balls and finite sums of chords.
+In place of \eqref{eq:poly}, it separates the balls successively by
+powers of affine functions. For regularity it uses the leading terms
+of the three partial derivatives, proportional to
+$u_1^{d-1},u_2^{d-1},u_3^{d-2}$. Modulo the gradient ideal each of
+these powers reduces to terms of smaller degree. This makes the
+quotient finite dimensional, so the set of critical points is finite.
+This gives a regular level without appealing to Sard's theorem.
+
+The proof uses Lean 4.33.1 and Mathlib at commit
+\texttt{0df444a360ea}. The accompanying instructions give the commands
+for checking the proof.
+
+\section*{Acknowledgements and use of AI}
+The question was identified through Left to Solve. The formal statement
+is adapted from the proposal in the Open Math Agents repository \cite{OMA}.
+OpenAI Codex (GPT-6) was used extensively to develop the construction
+and proofs, search the literature, write and check the Lean formalization,
+and draft this manuscript. Claude Opus 5.5 assisted with the formal
+statement and Lean transcription.
+
+\begin{thebibliography}{99}
+
+\bibitem{AC}
+N. A'Campo, \emph{On the shape of projective plane algebraic curves},
+Math. Res. Lett. \textbf{2} (1995), 537--539.
+\doi{10.4310/MRL.1995.v2.n5.a2}.
+
+\bibitem{AF}
+A. Alarc\'on and F. Forstneri\v{c}, \emph{Complete nonsingular holomorphic
+foliations on Stein manifolds}, Mediterr. J. Math. \textbf{21} (2024),
+article 25. \doi{10.1007/s00009-023-02566-0}.
+
+\bibitem{AGL}
+A. Alarc\'on, J. Globevnik and F. J. L\'opez, \emph{A construction of
+complete complex hypersurfaces in the ball with control on the topology},
+J. Reine Angew. Math. \textbf{751} (2019), 289--308.
+\doi{10.1515/crelle-2016-0061}.
+
+\bibitem{AG}
+M. Ancona and D. Gayet, \emph{Metric and spectral aspects of random
+complex divisors}, Comment. Math. Helv., published online 29 September
+2026. \doi{10.4171/CMH/628}.
+
+\bibitem{Bog}
+F. A. Bogomolov, \emph{On the diameter of plane algebraic curves},
+Math. Res. Lett. \textbf{1} (1994), 95--98.
+\doi{10.4310/MRL.1994.v1.n1.a11}.
+
+\bibitem{CMK}
+G. Chambers and J. Marx-Kuo, \emph{Diameter, area, and mean curvature},
+Differential Geom. Appl. \textbf{103} (2026), article 102376.
+\doi{10.1016/j.difgeo.2026.102376}.
+
+\bibitem{FS}
+J. E. Forn{\ae}ss and N. Sibony, \emph{Some open problems in higher
+dimensional complex analysis and complex dynamics}, Publ. Mat.
+\textbf{45} (2001), 529--547. \doi{10.5565/PUBLMAT_45201_11}.
+
+\bibitem{Glo}
+J. Globevnik, \emph{A complete complex hypersurface in the ball of
+$\C^N$}, Ann. of Math. (2) \textbf{182} (2015), 1067--1091.
+\doi{10.4007/annals.2015.182.3.4}.
+
+\bibitem{Gro}
+M. Gromov, \emph{Metric Structures for Riemannian and Non-Riemannian
+Spaces}, translated by S. M. Bates, Modern Birkh\"auser Classics,
+Birkh\"auser, Boston, 2007. \doi{10.1007/978-0-8176-4583-0}.
+
+\bibitem{Kor}
+D. Korshunov, \emph{Integral geometric meaning of diameter},
+MathOverflow, question 446395, 8 May 2023, revised 6 February 2024.
+\url{https://mathoverflow.net/q/446395}.
+
+\bibitem{OMA}
+Gigrise, \emph{mo-446395}, proposed Lean statement,
+Open Math Agents, pull request 303030, revision \texttt{fa7187c}.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/303030}.
+
+\end{thebibliography}
+\end{document}

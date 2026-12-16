@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pdf binary
+# Preserve the exact bytes of the kernel-checked source.
+anc/Diameter.lean -text diff

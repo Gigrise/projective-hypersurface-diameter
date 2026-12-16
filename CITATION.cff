@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the following details."
+type: software
+title: "Lean formalization for Large intrinsic diameter of projective hypersurfaces with a prescribed hyperplane section"
+authors:
+  - family-names: Cucimacra
+    given-names: Maxim
+repository-code: "https://github.com/Gigrise/projective-hypersurface-diameter"
+version: "1"
+date-released: 2026-12-17
+preferred-citation:
+  type: unpublished
+  title: "Large intrinsic diameter of projective hypersurfaces with a prescribed hyperplane section"
+  authors:
+    - family-names: Cucimacra
+      given-names: Maxim
+  year: 2026
+  url: "https://github.com/Gigrise/projective-hypersurface-diameter/releases/tag/v1"
+  notes: "Preprint, version 1"
